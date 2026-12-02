@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap");
 
 :root{font-family:Inter,"Segoe UI",Arial,sans-serif;color:#263b50;background:#f5f7fa;font-synthesis:none;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-weight:400}
 *{box-sizing:border-box}
@@ -109,3 +110,53 @@ a{color:inherit;text-decoration:none}
 @media(max-width:1000px){.journey-form{grid-template-columns:repeat(3,1fr)}.find-trains{align-self:end}.service-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:700px){.topbar{height:auto}.topbar-inner{width:calc(100% - 30px);min-height:68px;flex-wrap:wrap;padding:11px 0;gap:12px}.brand strong{font-size:19px}.main-nav{order:3;width:100%;height:34px;gap:23px;overflow:auto}.main-nav a{flex-shrink:0;font-size:10px}.profile-button{font-size:9px;padding:0 9px}.page-content{width:calc(100% - 30px)}.welcome-row{min-height:128px}.welcome-row h1{font-size:23px}.welcome-date{display:none}.journey-card{padding:18px 15px}.journey-heading{align-items:flex-start;flex-direction:column;gap:8px}.journey-heading h2{font-size:17px}.ticket-types{gap:6px}.ticket-type{min-width:0;flex:1;gap:6px;padding:8px 6px}.ticket-symbol{width:27px;height:27px;font-size:14px}.ticket-type strong{font-size:9px}.ticket-type small{font-size:7px}.journey-form{grid-template-columns:1fr 1fr;gap:11px}.journey-field>small{font-size:7px}.find-trains{grid-column:1/-1;width:100%}.coming-panel{align-items:flex-start;flex-wrap:wrap}.coming-panel>div:nth-child(2){min-width:calc(100% - 55px)}.coming-panel button{margin-left:52px}.service-section{padding-top:28px}.service-grid{grid-template-columns:repeat(2,1fr);gap:8px}.service-tile{min-height:107px;padding:12px}.section-heading h2{font-size:17px}.info-banner{align-items:flex-start;flex-wrap:wrap;padding:14px}.info-banner>a{margin-left:49px}.bottom-section{grid-template-columns:1fr;padding-top:20px}.footer-inner{width:calc(100% - 30px);align-items:flex-start;flex-direction:column;justify-content:center;padding:13px 0;gap:7px}}
 @media(max-width:390px){.ticket-type{flex-direction:column;align-items:flex-start}.journey-form{grid-template-columns:1fr}.find-trains{grid-column:auto}.section-heading>span{display:none}}
+
+
+/* Typography refinement: clearer hierarchy and more comfortable reading. */
+:root{font-family:"DM Sans","Segoe UI",Arial,sans-serif;font-size:14px}
+body{font-size:14px;line-height:1.55;color:#263f56}
+.brand strong,.welcome-row h1,.journey-heading h2,.section-heading h2,.help-card h3{font-family:Manrope,"DM Sans",sans-serif}
+.brand strong{font-size:23px;font-weight:800;letter-spacing:-.8px}
+.brand small{font-size:8px;letter-spacing:1.35px}
+.main-nav a{font-size:13px;font-weight:650}
+.profile-button{font-size:12px;font-weight:700}
+.welcome-kicker,.section-kicker{font-size:10px;letter-spacing:1.45px}
+.welcome-row h1{font-size:30px;font-weight:750;letter-spacing:-1px}
+.welcome-row p{font-size:13px;line-height:1.65}
+.welcome-date small{font-size:9px}
+.welcome-date strong{font-size:11px}
+.journey-heading h2,.section-heading h2{font-size:21px;font-weight:750;letter-spacing:-.6px}
+.secure-label,.section-heading>span{font-size:10px}
+.ticket-type strong{font-size:11px;font-weight:700}
+.ticket-type small{font-size:9px}
+.journey-field>span{font-size:9px;letter-spacing:1px}
+.field-entry input,.field-entry select{font-size:12px}
+.field-entry input[type=date]{font-size:11px}
+.journey-field>small{font-size:9px}
+.find-trains{font-size:12px;font-weight:750}
+.coming-panel strong{font-size:13px}
+.coming-panel p,.status-message{font-size:11px}
+.coming-panel button{font-size:10px}
+.service-tile strong{font-size:11px;font-weight:700}
+.service-tile small{font-size:9px;line-height:1.5}
+.info-banner strong{font-size:12px}
+.info-banner p{font-size:10px}
+.info-banner>a{font-size:10px}
+.muted-label,.empty-state p,.help-card p,.help-card a{font-size:10px}
+.empty-state strong{font-size:11px}
+.help-card h3{font-size:15px}
+.footer-inner{font-size:10px}
+.footer-brand strong{font-size:15px}
+@media(max-width:700px){
+  .welcome-row h1{font-size:25px}
+  .journey-heading h2,.section-heading h2{font-size:19px}
+  .main-nav a{font-size:11px}
+  .profile-button{font-size:10px}
+  .ticket-type strong{font-size:10px}
+  .ticket-type small{font-size:8px}
+  .journey-field>span{font-size:9px}
+  .field-entry input,.field-entry select{font-size:12px}
+  .journey-field>small{font-size:8px}
+  .service-tile strong{font-size:11px}
+  .service-tile small{font-size:9px}
+}
