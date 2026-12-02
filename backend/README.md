@@ -1,7 +1,7 @@
 # SmartRail Backend
 
 ## Stack
-- Node.js 26.14.0 LTS
+- Node.js 24.14.0 LTS
 - Express.js 5.3.0
 - PostgreSQL 19.0
 - REST API
