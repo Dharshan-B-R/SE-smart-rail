@@ -7,192 +7,182 @@ function App() {
   const [activeTab, setActiveTab] = useState<ServiceTab>('book');
   const [notice, setNotice] = useState('');
 
-  // Handle the search form while the live train-search API is being developed.
+  // Handle train search until the backend search API is connected.
   function handleSearch(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setNotice('Train search will be available once the backend and database are connected.');
+    setNotice('Train search will be enabled when the backend and database are connected.');
   }
 
-  // Switch between the booking, PNR and schedule service panels.
-  function handleTabChange(tab: ServiceTab) {
+  // Change the active railway service panel.
+  function selectTab(tab: ServiceTab) {
     setActiveTab(tab);
     setNotice('');
   }
 
   return (
-    <div className="site-shell">
-      <div className="utility-bar">
-        <div className="container utility-inner">
-          <span>Welcome to SmartRail</span>
-          <div className="utility-links">
-            <a href="#help">Help & Support</a>
-            <span className="utility-divider" />
-            <span>English</span>
-          </div>
+    <div className="app">
+      <div className="announcement">
+        <div className="wrap announcement-inner">
+          <span><span className="announcement-dot" /> SmartRail — A simpler way to plan your journey</span>
+          <span className="announcement-right">Passenger services <b>·</b> Easy booking <b>·</b> Travel made simple</span>
         </div>
       </div>
 
       <header className="header">
-        <div className="container header-main">
+        <div className="wrap header-inner">
           <a className="brand" href="#home" aria-label="SmartRail home">
-            <span className="brand-emblem"><span>SR</span></span>
-            <span className="brand-copy">
-              <strong>SmartRail</strong>
-              <small>RAILWAY RESERVATION SYSTEM</small>
-            </span>
+            <span className="brand-symbol"><span>SR</span></span>
+            <span className="brand-text"><strong>SmartRail</strong><small>RAILWAY RESERVATION</small></span>
           </a>
 
-          <nav className="desktop-nav" aria-label="Main navigation">
-            <a className="nav-item selected" href="#home">Home</a>
-            <a className="nav-item" href="#services">Services</a>
-            <a className="nav-item" href="#journey-info">Travel information</a>
-            <a className="nav-item" href="#help">Contact</a>
+          <nav className="navigation" aria-label="Main navigation">
+            <a className="nav-link current" href="#home">Home</a>
+            <a className="nav-link" href="#services">Our services</a>
+            <a className="nav-link" href="#routes">Popular routes</a>
+            <a className="nav-link" href="#about">About us</a>
           </nav>
 
-          <div className="account-actions">
-            <button className="button button-outline" type="button" onClick={() => setNotice('Passenger login will be available in a later development phase.')}>Login</button>
-            <button className="button button-primary small-primary" type="button" onClick={() => setNotice('Passenger registration will be available in a later development phase.')}>Create account</button>
+          <div className="header-buttons">
+            <button className="sign-in" type="button" onClick={() => setNotice('Passenger sign-in will be available in a later phase.')}>Sign in</button>
+            <button className="create-account" type="button" onClick={() => setNotice('Account registration will be available in a later phase.')}>Create account <span>↗</span></button>
           </div>
         </div>
       </header>
 
       <main id="home">
         <section className="hero">
-          <div className="container hero-layout">
-            <div className="hero-intro">
-              <div className="eyebrow"><span className="eyebrow-line" /> SMARTER WAY TO TRAVEL</div>
-              <h1>Your journey.<br /><span>Our priority.</span></h1>
-              <p>Plan your journey with ease. Find trains, check schedules and keep your travel details in one place.</p>
-              <div className="hero-points">
-                <span><i className="point-check">✓</i> Easy booking</span>
-                <span><i className="point-check">✓</i> Quick PNR access</span>
+          <div className="hero-pattern" />
+          <div className="wrap hero-content">
+            <div className="hero-copy">
+              <div className="hero-tag"><span /> YOUR JOURNEY, OUR COMMITMENT</div>
+              <h1>Every journey<br />begins with a <em>plan.</em></h1>
+              <p>Discover a better way to travel by train. Search routes, explore schedules and keep your journey organised with SmartRail.</p>
+              <div className="hero-assurance">
+                <span><i>✓</i> Simple booking experience</span>
+                <span><i>✓</i> Convenient journey access</span>
               </div>
             </div>
-
-            <div className="booking-card">
-              <div className="booking-card-heading">
-                <div>
-                  <span className="card-overline">TRAVEL PLANNER</span>
-                  <h2>Where would you like to go?</h2>
-                </div>
-                <span className="booking-icon" aria-hidden="true">↗</span>
-              </div>
-
-              <div className="service-tabs" role="tablist" aria-label="Railway services">
-                <button className={activeTab === 'book' ? 'service-tab active' : 'service-tab'} type="button" role="tab" aria-selected={activeTab === 'book'} onClick={() => handleTabChange('book')}>Book ticket</button>
-                <button className={activeTab === 'pnr' ? 'service-tab active' : 'service-tab'} type="button" role="tab" aria-selected={activeTab === 'pnr'} onClick={() => handleTabChange('pnr')}>PNR status</button>
-                <button className={activeTab === 'schedule' ? 'service-tab active' : 'service-tab'} type="button" role="tab" aria-selected={activeTab === 'schedule'} onClick={() => handleTabChange('schedule')}>Train schedule</button>
-              </div>
-
-              {activeTab === 'book' && (
-                <form className="booking-form" onSubmit={handleSearch}>
-                  <div className="journey-fields">
-                    <label className="input-field station-field">
-                      <span>FROM</span>
-                      <div className="input-with-icon"><span className="field-icon origin-icon">●</span><input name="from" type="text" placeholder="Departure station" required /></div>
-                    </label>
-                    <div className="route-connector" aria-hidden="true"><span>↔</span></div>
-                    <label className="input-field station-field">
-                      <span>TO</span>
-                      <div className="input-with-icon"><span className="field-icon destination-icon">●</span><input name="to" type="text" placeholder="Destination station" required /></div>
-                    </label>
-                  </div>
-                  <div className="secondary-fields">
-                    <label className="input-field">
-                      <span>JOURNEY DATE</span>
-                      <input name="journeyDate" type="date" required />
-                    </label>
-                    <label className="input-field">
-                      <span>TRAVEL CLASS</span>
-                      <select name="travelClass" defaultValue="all">
-                        <option value="all">All Classes</option>
-                        <option value="sleeper">Sleeper (SL)</option>
-                        <option value="third-ac">AC 3 Tier (3A)</option>
-                        <option value="second-ac">AC 2 Tier (2A)</option>
-                        <option value="first-ac">AC First Class (1A)</option>
-                      </select>
-                    </label>
-                  </div>
-                  <div className="booking-submit-row">
-                    <span className="form-hint">Search available trains for your route.</span>
-                    <button className="search-submit" type="submit">Search trains <span>→</span></button>
-                  </div>
-                </form>
-              )}
-
-              {activeTab === 'pnr' && (
-                <form className="simple-service-form" onSubmit={(event) => { event.preventDefault(); setNotice('PNR lookup will be available when the booking API is implemented.'); }}>
-                  <label className="input-field">
-                    <span>PNR NUMBER</span>
-                    <input name="pnr" type="text" inputMode="numeric" placeholder="Enter your 10-digit PNR number" required minLength={10} maxLength={10} />
-                  </label>
-                  <div className="booking-submit-row">
-                    <span className="form-hint">Check the latest status of your booking.</span>
-                    <button className="search-submit" type="submit">Check status <span>→</span></button>
-                  </div>
-                </form>
-              )}
-
-              {activeTab === 'schedule' && (
-                <form className="simple-service-form" onSubmit={(event) => { event.preventDefault(); setNotice('Train schedule lookup will be available when the train API is implemented.'); }}>
-                  <label className="input-field">
-                    <span>TRAIN NUMBER OR NAME</span>
-                    <input name="train" type="text" placeholder="Enter train number or name" required />
-                  </label>
-                  <div className="booking-submit-row">
-                    <span className="form-hint">Find route and stop information.</span>
-                    <button className="search-submit" type="submit">Find schedule <span>→</span></button>
-                  </div>
-                </form>
-              )}
-
-              {notice && <p className="notice-message" role="status">{notice}</p>}
+            <div className="hero-side-note">
+              <span className="side-note-line" />
+              <span>YOUR NEXT STOP<br /><strong>STARTS HERE.</strong></span>
             </div>
           </div>
-          <div className="hero-bottom-accent" />
+          <div className="rail-art" aria-hidden="true"><span /><span /><span /><span /><span /><span /><span /><span /></div>
         </section>
 
-        <section className="container services-section" id="services">
-          <div className="section-heading">
-            <div>
-              <span className="section-label">QUICK ACCESS</span>
-              <h2>Railway services</h2>
+        <section className="booking-wrap wrap" aria-label="Railway booking services">
+          <div className="booking-panel">
+            <div className="booking-top">
+              <div>
+                <span className="eyebrow">PLAN YOUR TRIP</span>
+                <h2>Where are you travelling?</h2>
+                <p>Enter your journey details to get started.</p>
+              </div>
+              <div className="booking-badge"><span>✦</span> SMART TRAVEL STARTS HERE</div>
             </div>
-            <p>Everything you need for a smoother journey.</p>
+
+            <div className="tabs" role="tablist" aria-label="Booking services">
+              <button type="button" role="tab" aria-selected={activeTab === 'book'} className={activeTab === 'book' ? 'tab active' : 'tab'} onClick={() => selectTab('book')}><span className="tab-icon">↗</span> Book ticket</button>
+              <button type="button" role="tab" aria-selected={activeTab === 'pnr'} className={activeTab === 'pnr' ? 'tab active' : 'tab'} onClick={() => selectTab('pnr')}><span className="tab-icon">⌕</span> PNR status</button>
+              <button type="button" role="tab" aria-selected={activeTab === 'schedule'} className={activeTab === 'schedule' ? 'tab active' : 'tab'} onClick={() => selectTab('schedule')}><span className="tab-icon">◷</span> Train schedule</button>
+            </div>
+
+            {activeTab === 'book' && (
+              <form className="booking-form" onSubmit={handleSearch}>
+                <div className="form-fields">
+                  <label className="field station">
+                    <span className="field-label">FROM STATION</span>
+                    <span className="field-control"><i className="station-dot from-dot" /><input type="text" name="from" placeholder="Enter departure station" required /></span>
+                  </label>
+                  <div className="swap-mark" aria-hidden="true">⇄</div>
+                  <label className="field station">
+                    <span className="field-label">TO STATION</span>
+                    <span className="field-control"><i className="station-dot to-dot" /><input type="text" name="to" placeholder="Enter destination station" required /></span>
+                  </label>
+                  <label className="field">
+                    <span className="field-label">JOURNEY DATE</span>
+                    <span className="field-control"><input type="date" name="journeyDate" required /></span>
+                  </label>
+                  <label className="field">
+                    <span className="field-label">TRAVEL CLASS</span>
+                    <span className="field-control"><select name="travelClass" defaultValue="all"><option value="all">All Classes</option><option value="sleeper">Sleeper (SL)</option><option value="third-ac">AC 3 Tier (3A)</option><option value="second-ac">AC 2 Tier (2A)</option><option value="first-ac">AC First Class (1A)</option></select></span>
+                  </label>
+                </div>
+                <div className="form-bottom">
+                  <span className="form-caption"><span>ⓘ</span> Please check your journey details before searching.</span>
+                  <button className="search-button" type="submit">Search trains <span>→</span></button>
+                </div>
+              </form>
+            )}
+
+            {activeTab === 'pnr' && (
+              <form className="single-form" onSubmit={(event) => { event.preventDefault(); setNotice('PNR status lookup will be available when the booking API is implemented.'); }}>
+                <label className="field">
+                  <span className="field-label">ENTER YOUR PNR NUMBER</span>
+                  <span className="field-control"><input type="text" name="pnr" inputMode="numeric" minLength={10} maxLength={10} placeholder="Enter 10-digit PNR number" required /></span>
+                </label>
+                <button className="search-button" type="submit">Check PNR status <span>→</span></button>
+              </form>
+            )}
+
+            {activeTab === 'schedule' && (
+              <form className="single-form" onSubmit={(event) => { event.preventDefault(); setNotice('Train schedule search will be available when the train API is implemented.'); }}>
+                <label className="field">
+                  <span className="field-label">TRAIN NAME OR NUMBER</span>
+                  <span className="field-control"><input type="text" name="train" placeholder="Enter train name or number" required /></span>
+                </label>
+                <button className="search-button" type="submit">Find train <span>→</span></button>
+              </form>
+            )}
+            {notice && <p className="notice" role="status">{notice}</p>}
           </div>
-          <div className="service-grid">
-            <button className="service-card" type="button" onClick={() => handleTabChange('pnr')}>
-              <span className="service-card-icon icon-blue">⌕</span>
-              <span className="service-card-copy"><strong>PNR status</strong><small>Check your booking status</small></span>
-              <span className="service-arrow">→</span>
+          <div className="booking-footnote"><span className="footnote-star">✦</span> One place for your essential railway travel services.</div>
+        </section>
+
+        <section className="wrap services" id="services">
+          <div className="section-title">
+            <div><span className="eyebrow">MADE FOR YOUR CONVENIENCE</span><h2>Travel services, made simple.</h2></div>
+            <p>Access the information you need, whenever you need it.</p>
+          </div>
+          <div className="service-cards">
+            <button className="service-card" type="button" onClick={() => selectTab('pnr')}>
+              <span className="service-icon pnr-icon">⌕</span><span className="service-copy"><strong>PNR enquiry</strong><small>Get the latest booking status with your PNR number.</small></span><span className="service-arrow">↗</span>
             </button>
             <button className="service-card" type="button" onClick={() => setNotice('Your booking history will be available after passenger accounts are implemented.')}>
-              <span className="service-card-icon icon-green">▤</span>
-              <span className="service-card-copy"><strong>My bookings</strong><small>View your booked tickets</small></span>
-              <span className="service-arrow">→</span>
+              <span className="service-icon booking-icon">▤</span><span className="service-copy"><strong>My bookings</strong><small>Keep your reservation details together in one place.</small></span><span className="service-arrow">↗</span>
             </button>
-            <button className="service-card" type="button" onClick={() => handleTabChange('schedule')}>
-              <span className="service-card-icon icon-orange">◷</span>
-              <span className="service-card-copy"><strong>Train schedule</strong><small>Explore train routes and stops</small></span>
-              <span className="service-arrow">→</span>
+            <button className="service-card" type="button" onClick={() => selectTab('schedule')}>
+              <span className="service-icon schedule-icon">◷</span><span className="service-copy"><strong>Train information</strong><small>Explore train schedules and route information.</small></span><span className="service-arrow">↗</span>
             </button>
           </div>
         </section>
 
-        <section className="journey-info" id="journey-info">
-          <div className="container info-inner">
-            <div>
-              <span className="section-label">TRAVEL WITH CONFIDENCE</span>
-              <h2>Making railway travel<br />simple and accessible.</h2>
+        <section className="popular-section" id="routes">
+          <div className="wrap popular-inner">
+            <div className="section-title">
+              <div><span className="eyebrow">EXPLORE WITH SMARTRAIL</span><h2>Plan your next destination.</h2></div>
+              <p>Popular journeys across India.</p>
             </div>
-            <p>SmartRail is a student-developed railway reservation project designed to make essential railway services simple to access. More features will be added as development progresses.</p>
+            <div className="route-cards">
+              <article className="route-card"><div className="route-code">KA <span>›</span> KA</div><div className="route-names"><strong>Bengaluru</strong><span>to</span><strong>Mysuru</strong></div><small>Karnataka</small></article>
+              <article className="route-card"><div className="route-code">KA <span>›</span> TN</div><div className="route-names"><strong>Bengaluru</strong><span>to</span><strong>Chennai</strong></div><small>South India</small></article>
+              <article className="route-card"><div className="route-code">KA <span>›</span> KL</div><div className="route-names"><strong>Bengaluru</strong><span>to</span><strong>Kochi</strong></div><small>South India</small></article>
+            </div>
+            <p className="route-disclaimer">Illustrative popular routes. Train availability and schedules will be shown after the railway data is connected.</p>
+          </div>
+        </section>
+
+        <section className="about-section" id="about">
+          <div className="wrap about-inner">
+            <div><span className="eyebrow">ABOUT SMARTRAIL</span><h2>Thoughtful travel.<br /><em>Clear information.</em></h2></div>
+            <p>SmartRail is a college-level railway reservation system project focused on making essential train travel services easy to use. We are building a simple, accessible experience for searching trains, managing bookings and checking journey information.</p>
           </div>
         </section>
       </main>
 
-      <footer className="footer" id="help">
-        <div className="container footer-inner">
-          <a className="footer-brand" href="#home">SmartRail</a>
+      <footer className="footer">
+        <div className="wrap footer-inner">
+          <a className="footer-brand" href="#home"><span className="footer-mark">SR</span><strong>SmartRail</strong></a>
           <span>Railway Reservation System</span>
           <span>Academic project · 2026</span>
         </div>
