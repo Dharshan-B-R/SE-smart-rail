@@ -1,6 +1,6 @@
 # SmartRail Backend
 
-## Selected stack
+## Stack
 - Node.js 26.14.0 LTS
 - Express.js 5.3.0
 - PostgreSQL 19.0
@@ -11,17 +11,30 @@ The backend owns API routes, business logic, server-side validation, administrat
 
 **The backend is the only application allowed to connect to PostgreSQL.**
 
-## Local setup
-Use Node.js 26.14.0 LTS.
+## Run locally
+Open a separate terminal in the `backend` folder:
 
-Backend initialization and dependency installation will be completed in Phase 4. Keep a separate `package.json`, lockfile and local `.env` file inside this folder.
+```powershell
+npm install
+Copy-Item .env.example .env
+npm run dev
+```
 
-Copy `.env.example` to `.env` locally and replace placeholder database credentials with your local values. Never commit the real `.env` file.
+The local `.env` file contains development configuration. Replace placeholder database values when database setup is completed in Phase 3. Never commit the real `.env` file.
 
-## Development address
-http://localhost:4000
-
-Health check:
+## Health check
+With the backend running, open:
 http://localhost:4000/api/v1/health
 
-Backend implementation begins in Phase 4.
+Expected response:
+```json
+{
+  "success": true,
+  "data": {
+    "service": "SmartRail API",
+    "status": "healthy"
+  }
+}
+```
+
+This is only the initial API skeleton. Database operations and project endpoints will be developed in Phase 4.
