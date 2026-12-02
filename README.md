@@ -2,59 +2,55 @@
 
 A college-level railway reservation system project.
 
-## Project status
-**Phase 1 — Foundation and planning**
+## Project progress
+- Phase 1 — Foundation and requirements: documented.
+- Phase 2 — Technology selection and system design: documented; local setup verification pending.
+- Phases 3–7: not started.
 
-This repository is being built from the beginning. Technology and architecture decisions will be documented before implementation.
+See [Phase-by-phase roadmap](docs/ROADMAP.md) and [Phase 1–2 completion record](docs/PHASE_1_2_COMPLETION.md).
 
 ## Project goals
 - Search trains by source, destination and journey date.
 - View train and seat availability.
 - Enter passenger details and create a booking.
-- View booking details using a PNR.
-- Cancel a booking.
+- Retrieve booking details using a PNR.
+- Cancel an eligible booking.
 - Provide basic administrator features for managing railway data.
+
+## Selected technology stack
+- Frontend: React 19.3.1, TypeScript, Vite 8.4.0 and Tailwind CSS 4.3.5.
+- Backend: Node.js 26.14.0 LTS and Express.js 5.3.0.
+- Database: PostgreSQL 19.0.
+- Communication: REST API.
+- API testing: Postman.
+- Version control: Git and GitHub.
+
+Use stable compatible releases. See [Technology Decisions](docs/TECHNOLOGY_DECISIONS.md).
 
 ## Project structure
 
-The frontend and backend are separate applications with separate source code, dependencies and setup instructions.
+Frontend and backend are separate applications with separate source code, dependencies and setup instructions.
 
 ```text
 SE-smart-rail/
-├── frontend/       # User interface only
-├── backend/        # Server-side logic and API only
-├── database/       # Database schema and sample data
-├── tests/          # Test cases for the project
+├── frontend/       # React user interface
+├── backend/        # Express API and business logic
+├── database/       # PostgreSQL schema and sample data
+├── tests/          # Test cases and results
 ├── docs/           # Requirements, design and project documents
-├── README.md
-└── .gitignore
+├── .nvmrc          # Node.js version
+└── README.md
 ```
 
-### Separation rules
-- Frontend code must not contain database credentials or connect directly to the database.
-- Backend code owns business logic, validation, authentication and database access.
-- Frontend communicates with backend through documented API endpoints.
-- Frontend and backend maintain separate dependency files and setup instructions.
-- Shared API request/response formats are documented, not implemented by mixing frontend and backend code.
+## Separation rules
+- Frontend never connects directly to PostgreSQL.
+- Backend owns business logic, validation, authentication and database access.
+- Frontend communicates with backend through documented REST API endpoints.
+- Frontend and backend maintain separate dependency files and environment configuration.
+- Never commit real passwords, tokens or database credentials.
 
-## Planned development phases
-1. Requirements and project foundation
-2. Technology selection and system design
-3. Database design
-4. Backend development
-5. Frontend development
-6. Integration and testing
-7. Documentation and final college submission
-
-## Project principles
-- Use actively maintained, supported technologies.
-- Keep the design understandable and suitable for a college project.
-- Do not add unnecessary enterprise-level complexity.
-- Store configuration and secrets outside source code.
-- Test each phase before moving to the next.
-
-## Getting started
-Separate frontend and backend setup instructions will be added after the technology stack and project structure are finalized.
+## Development
+Local setup instructions will be finalized as the applications are initialized. Start with the [Phase 1–2 completion record](docs/PHASE_1_2_COMPLETION.md).
 
 ## Contributors
 - B R Dharshan
