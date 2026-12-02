@@ -1,32 +1,32 @@
 # SmartRail Frontend
 
-## Selected stack
+## Stack
 - React 19.3.1
-- TypeScript
+- TypeScript 7.0.2
 - Vite 8.4.0
-- Tailwind CSS 4.3.5 using `@tailwindcss/vite`
+- Tailwind CSS 4.3.5 with `@tailwindcss/vite`
 
 ## Responsibility
-The frontend contains passenger and administrator user interfaces. It communicates with the backend using the REST API.
+The frontend contains passenger and administrator interfaces. It communicates with the backend using the REST API.
 
 **The frontend must never connect directly to PostgreSQL or contain database credentials.**
 
-## Local setup
-Use Node.js 26.14.0 LTS.
-
-After initializing the Vite React + TypeScript application in this folder:
+## Run locally
+Open a terminal in the `frontend` folder:
 
 ```powershell
 npm install
-npm install tailwindcss @tailwindcss/vite
 npm run dev
 ```
 
-Generate and commit the package lockfile after successful installation. Configure the API address in a local `.env` file based on `.env.example`.
+Open http://localhost:5173.
 
-Only public frontend configuration belongs in variables prefixed with `VITE_`; never put secrets there.
+The Vite development server proxies `/api` requests to http://localhost:4000. A local `.env` file can override the API base URL using `VITE_API_BASE_URL`.
 
-## Development address
-http://localhost:5173
+## Build checks
+```powershell
+npm run typecheck
+npm run build
+```
 
-Frontend implementation begins in Phase 5.
+The starter screen is only a project foundation. Passenger and administrator features will be developed in Phase 5.
