@@ -20,38 +20,44 @@ Evidence:
 
 ## Phase 2 — Technology selection and system design
 
-**Status: Design and repository configuration completed; local installation verification pending**
+**Status: Technology, design and starter scaffolding added; local install verification pending**
 
 Selected technologies:
 - React 19.3.1
-- TypeScript (stable compatible release)
+- TypeScript 7.0.2
 - Vite 8.4.0
 - Tailwind CSS 4.3.5 with the official Vite plugin
 - Node.js 26.14.0 LTS
 - Express.js 5.3.0
 - PostgreSQL 19.0
-- REST API and Postman
 
-Completed:
-- Frontend/backend separation rules documented.
-- Three-layer architecture documented.
-- Passenger and administrator workflows documented.
-- Initial API route plan documented.
-- Development ports and environment variable names documented.
-- `.nvmrc` added.
-- Safe frontend and backend `.env.example` files added.
+Completed in the repository:
+- Separate frontend and backend folders and package manifests.
+- Frontend React/TypeScript starter page and Vite configuration.
+- Tailwind CSS 4 Vite plugin configuration.
+- Vite development proxy for `/api` to the backend.
+- Minimal Express API application and health endpoint.
+- Separate frontend and backend environment examples.
+- Architecture, passenger/admin workflows and initial API plan.
+- Node.js version file.
 
 Evidence:
 - `docs/TECHNOLOGY_DECISIONS.md`
 - `docs/SYSTEM_DESIGN.md`
 - `docs/API_PLAN.md`
+- `frontend/package.json`
+- `frontend/src/App.tsx`
+- `frontend/vite.config.ts`
+- `backend/package.json`
+- `backend/src/app.js`
+- `backend/src/server.js`
 - `.nvmrc`
 - `frontend/.env.example`
 - `backend/.env.example`
 
 ## Local verification still required
 
-The repository tools can update GitHub files, but they do not verify the software installed on the user's Windows computer. Before Phase 2 is marked fully verified, run:
+The GitHub connection can create repository files, but it cannot verify software installed on the user's Windows computer. After pulling the changes, run:
 
 ```powershell
 node --version
@@ -61,10 +67,10 @@ psql --version
 
 Expected Node.js version: `v26.14.0`. PostgreSQL should report major version `19`.
 
-Then initialize the separate frontend and backend applications and install dependencies. Commit the generated package lockfiles after successful installation.
+Then install dependencies independently in the frontend and backend folders and confirm both development servers start. Commit the generated package lockfiles after successful installation.
 
 ## Next phase
 
 **Phase 3 — Database design and setup**
 
-Start by finalizing the entity-relationship diagram and data dictionary. Do not create the final schema until the route, schedule, seat and booking relationships are agreed.
+Finalize the entity-relationship diagram and data dictionary first. Agree on route stops, schedules, seats and booking relationships before creating the final schema.
