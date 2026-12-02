@@ -27,9 +27,9 @@ Selected technologies:
 - TypeScript 7.0.2
 - Vite 8.4.0
 - Tailwind CSS 4.3.5 with the official Vite plugin
-- Node.js 26.14.0 LTS
+- Node.js 24.14.0 LTS
 - Express.js 5.3.0
-- PostgreSQL 19.0
+- PostgreSQL 18.6
 
 Completed in the repository:
 - Separate frontend and backend folders and package manifests.
@@ -65,7 +65,7 @@ npm --version
 psql --version
 ```
 
-Expected Node.js version: `v26.14.0`. PostgreSQL should report major version `19`.
+Expected Node.js version: `v24.14.0`. PostgreSQL should report major version `19`.
 
 Then install dependencies independently in the frontend and backend folders and confirm both development servers start. Commit the generated package lockfiles after successful installation.
 
