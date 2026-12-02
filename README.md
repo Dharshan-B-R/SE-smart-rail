@@ -15,6 +15,28 @@ This repository is being built from the beginning. Technology and architecture d
 - Cancel a booking.
 - Provide basic administrator features for managing railway data.
 
+## Project structure
+
+The frontend and backend are separate applications with separate source code, dependencies and setup instructions.
+
+```text
+SE-smart-rail/
+├── frontend/       # User interface only
+├── backend/        # Server-side logic and API only
+├── database/       # Database schema and sample data
+├── tests/          # Test cases for the project
+├── docs/           # Requirements, design and project documents
+├── README.md
+└── .gitignore
+```
+
+### Separation rules
+- Frontend code must not contain database credentials or connect directly to the database.
+- Backend code owns business logic, validation, authentication and database access.
+- Frontend communicates with backend through documented API endpoints.
+- Frontend and backend maintain separate dependency files and setup instructions.
+- Shared API request/response formats are documented, not implemented by mixing frontend and backend code.
+
 ## Planned development phases
 1. Requirements and project foundation
 2. Technology selection and system design
@@ -32,7 +54,7 @@ This repository is being built from the beginning. Technology and architecture d
 - Test each phase before moving to the next.
 
 ## Getting started
-The application setup instructions will be added after the technology stack and project structure are finalized.
+Separate frontend and backend setup instructions will be added after the technology stack and project structure are finalized.
 
 ## Contributors
 - B R Dharshan
