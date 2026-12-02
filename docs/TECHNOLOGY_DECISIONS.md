@@ -1,35 +1,67 @@
 # SmartRail — Technology Decisions
 
+## Selected technology stack
+
+The project will use separate frontend and backend applications.
+
+| Area | Selected technology | Purpose |
+|---|---|---|
+| Frontend | React + TypeScript | User interface |
+| Frontend tooling | Vite | Development server and build |
+| Styling | Tailwind CSS | Responsive styling |
+| Backend runtime | Node.js | Runs server-side JavaScript |
+| Backend framework | Express.js | REST API and server routes |
+| Database | PostgreSQL | Relational data storage |
+| API communication | REST API over HTTP | Frontend/backend communication |
+| API testing | Postman | Endpoint testing |
+| Version control | Git and GitHub | Source control |
+
+## Version selection policy
+
+Exact version numbers will be recorded when the development environment is initialized. At that time:
+- Choose stable releases supported by the official project.
+- Check compatibility between Node.js, React, Vite, TypeScript, Express and PostgreSQL.
+- Avoid deprecated packages and preview releases.
+- Use package lockfiles to keep installations consistent.
+- Review dependency updates before applying them.
+
+## Application separation
+
+```text
+SE-smart-rail/
+├── frontend/     React + TypeScript + Vite + Tailwind CSS
+├── backend/      Node.js + Express.js
+├── database/     PostgreSQL schema and sample data
+├── tests/        Test cases and results
+└── docs/         Requirements, design and documentation
+```
+
+### Frontend responsibilities
+- Display pages and reusable interface components.
+- Collect and validate user input for usability.
+- Call backend REST API endpoints.
+- Display API results, loading states and errors.
+- Never connect directly to PostgreSQL or store database credentials.
+
+### Backend responsibilities
+- Provide REST API endpoints.
+- Validate all incoming data.
+- Apply booking and cancellation rules.
+- Authenticate administrators and enforce permissions.
+- Connect to PostgreSQL and perform database operations.
+- Return consistent responses and errors.
+
+### Database responsibilities
+- Store stations, trains, schedules, passenger and booking data.
+- Enforce keys, relationships and constraints.
+- Preserve consistent seat availability during booking and cancellation.
+
+## Configuration and security
+- Keep local secrets in ignored environment files.
+- Commit safe `.env.example` files with placeholder values only.
+- Never commit real passwords, tokens or database credentials.
+- Use server-side validation and parameterized database queries.
+- Protect administrator endpoints with authentication and authorization.
+
 ## Status
-**Pending — finalize in Phase 2 before implementation.**
-
-Do not lock in a framework or dependency until it has been checked for active maintenance, supported releases, compatibility and suitability for a college-level project.
-
-## Selection criteria
-1. Actively maintained with a clear support policy.
-2. Stable release available for the development environment.
-3. Good official documentation.
-4. Straightforward local setup on Windows.
-5. Suitable for a small monolithic application.
-6. Compatible with the chosen database and frontend.
-7. Reasonable learning curve and no unnecessary cost.
-
-## Decisions to record
-
-| Area | Technology | Version | Reason | Status |
-|---|---|---|---|---|
-| Frontend | To be decided | To be checked | Responsive user interface | Pending |
-| Backend | To be decided | To be checked | Application logic and API | Pending |
-| Database | To be decided | To be checked | Relational booking data | Pending |
-| Database access | To be decided | To be checked | Safe, maintainable queries | Pending |
-| Testing | To be decided | To be checked | Verify core workflows | Pending |
-| Version control | Git and GitHub | Supported release | Source control | Selected |
-
-## Version policy
-- Prefer stable releases over preview or experimental releases.
-- Check official documentation and release support before installation.
-- Pin dependencies after setup.
-- Test compatibility before upgrades.
-- Avoid deprecated packages and outdated tutorials.
-
-Record final choices and reasons here before Phase 3 begins.
+**Technology direction selected. Exact dependency versions and database access library will be confirmed during Phase 2 setup.**
