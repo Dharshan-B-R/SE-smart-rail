@@ -12,8 +12,8 @@ See [Phase-by-phase roadmap](docs/ROADMAP.md) and [Phase 1–2 completion record
 
 ## Selected technology stack
 - Frontend: React 19.3.1, TypeScript 7.0.2, Vite 8.4.0 and Tailwind CSS 4.3.5.
-- Backend: Node.js 26.14.0 LTS and Express.js 5.3.0.
-- Database: PostgreSQL 19.0.
+- Backend: Node.js 24.14.0 LTS and Express.js 5.3.0.
+- Database: PostgreSQL 18.6.
 - Communication: REST API.
 - API testing: Postman.
 - Version control: Git and GitHub.
